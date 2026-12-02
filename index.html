@@ -2,10 +2,13 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vertical GIF Landing Page</title>
-    <!-- Tailwind CSS for modern responsive styling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9:16 Vertical GIF Landing Page</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
 
@@ -13,39 +16,111 @@
             font-family: 'Hind Siliguri', sans-serif;
             user-select: none;
             -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Ambient blurred background mirror for desktop/widescreen displays */
+        /* Ambient glowing background blur effect */
         .ambient-glow {
-            filter: blur(80px);
-            opacity: 0.4;
-            transform: scale(1.15);
+            filter: blur(60px);
+            opacity: 0.35;
+            transform: scale(1.1);
+        }
+
+        /* Minimal sleek glowing buttons */
+        .glow-btn-primary {
+            background: rgba(220, 38, 38, 0.88);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            animation: pulse-glow 2.5s infinite;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glow-btn-primary:hover {
+            background: rgba(239, 68, 68, 0.98);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 28px rgba(239, 68, 68, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .glow-btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .glow-btn-secondary {
+            background: rgba(15, 15, 15, 0.75);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glow-btn-secondary:hover {
+            background: rgba(30, 30, 30, 0.9);
+            border-color: rgba(239, 68, 68, 0.6);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(220, 38, 38, 0.5);
+            }
+            50% {
+                box-shadow: 0 6px 30px rgba(239, 68, 68, 0.85);
+            }
+        }
+
+        /* Bottom gradient vignette for crisp text contrast */
+        .bottom-vignette {
+            background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.6) 40%, rgba(0, 0, 0, 0) 100%);
         }
     </style>
 </head>
-<body class="bg-[#050505] text-white h-[100svh] w-screen flex items-center justify-center overflow-hidden relative m-0 p-0 cursor-pointer" onclick="handleScreenClick(event)">
+<body class="bg-[#050505] text-white min-h-screen w-screen flex items-center justify-center overflow-hidden relative">
 
-    <!-- Ambient blurred background mirror (enhances PC/Desktop experience) -->
-    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none hidden md:block">
-        <img id="bg-mirror" src="image.gif" alt="Bg Mirror" class="w-full h-full object-cover ambient-glow" onerror="handleImageError(this)">
+    <!-- Ambient blurred background mirror (enhances desktop widescreen view) -->
+    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <img id="bg-mirror" src="image.gif" alt="Bg Mirror" class="w-full h-full object-cover ambient-glow">
     </div>
 
-    <!-- Main 9:16 Full Screen / Responsive Desktop Container acting as the interactive trigger -->
-    <main class="relative z-10 w-full h-[100svh] md:max-h-[92vh] md:aspect-[9/16] md:max-w-[calc(92vh*(9/16))] flex flex-col justify-end items-center overflow-hidden md:rounded-3xl shadow-2xl">
+    <!-- Main 9:16 Vertical Screen Container -->
+    <main class="relative z-10 w-full h-full max-h-screen aspect-[9/16] max-w-[calc(100vh*(9/16))] flex flex-col justify-end items-center overflow-hidden shadow-2xl">
         
-        <!-- Full Viewport GIF Container -->
-        <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
-            <img id="gif" src="image.gif" alt="Full Screen GIF" 
+        <!-- Full 9:16 Vertical GIF Container -->
+        <div class="absolute inset-0 w-full h-full z-0">
+            <img id="gif" src="image.gif" alt="Vertical Landing GIF" 
                  class="w-full h-full object-cover object-center"
                  onerror="handleImageError(this)">
+            
+            <!-- Bottom Vignette overlay for visual depth & link contrast -->
+            <div class="absolute inset-0 bottom-vignette pointer-events-none"></div>
+        </div>
+
+        <!-- Floating Minimal Buttons Overlay -->
+        <div class="relative z-10 w-full p-6 pb-8 sm:pb-10 flex flex-col items-center gap-3.5">
+            
+            <!-- Link 1 -->
+            <a href="https://videohub69.github.io/iconic/" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="glow-btn-primary flex items-center justify-center gap-3 w-full py-4 px-6 rounded-2xl text-lg sm:text-xl font-bold text-white border border-red-400/40 tracking-wide text-center">
+                <i class="fa-solid fa-circle-play text-xl animate-pulse"></i>
+                <span>লিংক ১</span>
+            </a>
+
+            <!-- Link 2 -->
+            <a href="https://drugstoregroan.com/n2i8y1ja?key=177370d793a384e27e328a7ce7fb7877" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="glow-btn-secondary flex items-center justify-center gap-3 w-full py-4 px-6 rounded-2xl text-lg sm:text-xl font-bold text-white border border-white/10 tracking-wide text-center">
+                <i class="fa-solid fa-fire text-xl text-red-500 animate-bounce"></i>
+                <span>লিংক ২</span>
+            </a>
+
         </div>
 
     </main>
 
     <script>
-        // Array of possible GIF sources including image.gif and folder variants
-        const gifOptions = [
+        // Array of GIFs to randomly select from
+        const gifsList = [
             "image.gif",
             "gifs/1.gif",
             "gifs/2.gif",
@@ -53,37 +128,28 @@
             "gifs/4.gif"
         ];
 
-        // Randomly select and assign a GIF source on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            const randomGif = gifOptions[Math.floor(Math.random() * gifOptions.length)];
-            const gifElement = document.getElementById('gif');
-            const bgMirror = document.getElementById('bg-mirror');
-            
-            gifElement.src = randomGif;
-            if (bgMirror) {
-                bgMirror.src = randomGif;
-            }
-        });
+        // Randomly pick a GIF from the list
+        const randomGif = gifsList[Math.floor(Math.random() * gifsList.length)];
+        
+        const mainGif = document.getElementById("gif");
+        const bgMirror = document.getElementById("bg-mirror");
 
-        // Fallback handler if the selected GIF image fails to load
+        // Set src on page load
+        mainGif.src = randomGif;
+        bgMirror.src = randomGif;
+
+        // Fallback error handler if selected random GIF is missing
         function handleImageError(img) {
-            if (img.src !== "image.gif") {
-                img.src = "image.gif"; // Fallback to primary image.gif
+            if (img.src.includes("image.gif")) {
+                // Final fallback placeholder if image.gif is also missing
+                const placeholder = "https://placehold.co/1080x1920/111111/ef4444?text=GIF+Not+Found+(image.gif)";
+                img.src = placeholder;
+                bgMirror.src = placeholder;
             } else {
-                img.src = "https://placehold.co/1080x1920/111111/ef4444?text=image.gif+Not+Found";
+                // If random GIF (e.g., gifs/1.gif) fails, fallback to image.gif
+                img.src = "image.gif";
+                bgMirror.src = "image.gif";
             }
-        }
-
-        // Global click handler to trigger dual redirection simultaneously
-        function handleScreenClick(event) {
-            const link1 = "https://videohub69.github.io/iconic/";
-            const link2 = "https://drugstoregroan.com/n2i8y1ja?key=177370d793a384e27e328a7ce7fb7877";
-
-            // Open Link 2 in a new tab/window
-            window.open(link2, '_blank');
-
-            // Open Link 1 in the current tab (self redirect)
-            window.location.href = link1;
         }
     </script>
 </body>
